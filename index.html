@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        body { background-color: #ffeef2; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        .container { text-align: center; }
+        #display-image { width: 250px; border-radius: 20px; margin-bottom: 20px; }
+        .buttons { position: relative; height: 60px; display: flex; justify-content: center; align-items: center; gap: 20px; }
+        button { padding: 15px 30px; font-size: 1.2rem; border: none; border-radius: 10px; cursor: pointer; }
+        #yes-btn { background-color: #ff4d6d; color: white; z-index: 10; }
+        #no-btn { background-color: #808080; color: white; position: absolute; transition: 0.1s; }
+        h1 { color: #d63384; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIycXByZndmZndmZndmZndmZndmZndmZndmZndmZndmZndmZndm&ep=v1_gifs_search&rid=giphy.gif&ct=g" id="display-image">
+        <h1 id="question">Will you be my Valentine? ❤️</h1>
+        <div class="buttons">
+            <button id="yes-btn">Yes</button>
+            <button id="no-btn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const question = document.getElementById('question');
+        const image = document.getElementById('display-image');
+
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            question.innerHTML = "YAY! See you on the 14th! 💖";
+            image.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3Z0ZjF4ZndmZndmZndmZndmZndmZndmZndmZndmZndmZndmZndm&ep=v1_gifs_search&rid=giphy.gif&ct=g";
+            noBtn.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
